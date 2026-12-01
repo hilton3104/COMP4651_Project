@@ -1,0 +1,35 @@
+services:
+  # ---------- Doris（FE+BE in one container）----------
+  doris:
+    image: apache/doris:all-in-one-4.1.3
+    container_name: doris
+    hostname: doris
+    ports:
+      - "8030:8030"   # FE Web UI
+      - "9030:9030"   # MySQL 查詢port（Superset connect this）
+      - "8040:8040"   # BE Web UI
+    volumes:
+      - ./doris-data/fe-meta:/opt/apache-doris/fe/doris-meta
+      - ./doris-data/be-storage:/opt/apache-doris/be/storage
+
+
+  # ---------- Superset ----------
+  superset:
+    image: apache/superset:3.1.0
+    container_name: superset
+    depends_on:
+      - doris
+    environment:
+      SUPERSET_SECRET_KEY: "please-change-this-random-secret-key"
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./superset-home:/app/superset_home   # Store 圖表/SQL/Dashboard
+    command:
+      - bash
+      - -c
+      - >-
+        superset db upgrade &&
+        (superset fab create-admin --username admin --firstname admin --lastname admin --email admin@example.com --password 123456 || true) &&
+        superset init &&
+        exec gunicorn --bind 0.0.0.0:8088 --workers 2 'superset.app:create_app()'

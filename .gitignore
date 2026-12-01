@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Raw data: download it, do not commit it (48 MB)
+online_retail.csv
+
+# Generated Spark output (re-create with spark_clean.py / spark_agg.py)
+data/
+*.parquet
+*.crc
+._*
+
+# Runtime state created by docker compose
+doris-data/
+superset-home/
+*.db
+
+# Handoff bundles
+*.zip
+
+# OS / editor
+.DS_Store
+*:Zone.Identifier
+.idea/
+.vscode/
+
+bench/**/*.csv
+
+# bench figures (local only)
+*.png
+
+# SSH keys / secrets (never commit)
+*.pem
+
+*.docx

@@ -1,0 +1,10 @@
+# Tested on Python 3.10-3.12 (pyspark 3.5.x does not support 3.13+)
+pyspark==3.5.1
+
+# bench / evaluation only
+pandas==2.3.3
+pyarrow==21.0.0
+psutil==7.2.2
+matplotlib==3.9.4
+PyMySQL==1.2.4
+duckdb==1.4.5
