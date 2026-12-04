@@ -8,8 +8,8 @@ Runs E0-E5 on one machine and writes every CSV to `bench/results/` and every fig
 | Requirement | Value |
 |---|---|
 | Instance | AWS EC2 `t3.large` (2 vCPU, 8 GB) or any 2+ vCPU / 8 GB machine |
-| OS | Ubuntu 24.04 LTS or 26.04 LTS |
-| Disk | **32 GiB** or more (Docker images plus the Parquet output) |
+| OS | **Ubuntu 26.04 LTS** |
+| Disk | **30 GiB** or more |
 | JDK | OpenJDK **17** — Spark 3.5.1 does not support 21+ |
 | Python | **3.10–3.12** |
 | Doris | running and loaded (see the application runbook) |
@@ -20,21 +20,17 @@ part. Everything runs on the instance; if you also want to run it on a macOS lap
 
 ## 1. Prepare the environment
 
-```bash
-cd ~/proj
-python3 -m venv venv && source venv/bin/activate
-pip install -U pip && pip install -r requirements.txt
-
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-```
-
-On Ubuntu 26.04 (Python 3.14) create a 3.12 environment first:
+Ubuntu 26.04 ships Python 3.14, so build the 3.12 environment with `uv`:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source "$HOME/.local/bin/env"
-rm -rf venv && uv venv --python 3.12 venv && source venv/bin/activate
+cd ~/proj
+uv venv --python 3.12 venv
+source venv/bin/activate
 uv pip install -r requirements.txt
+
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 ```
 
 ## 2. Data and warehouse
@@ -42,7 +38,8 @@ uv pip install -r requirements.txt
 E0 regenerates `data/`, so the Parquet inputs only need to exist before E4/E5 run. The simplest order
 is: load the warehouse once with the existing data, then run the suite.
 
-If Docker is not installed yet, follow section 2.1 of the application runbook.
+Doris must be running and loaded (application runbook, sections 7-8). Superset is **not**
+needed for the benchmarks.
 
 ```bash
 docker compose up -d

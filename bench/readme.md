@@ -62,7 +62,7 @@ the baseline is genuinely one core.
 |---|---|
 | Instance | AWS EC2 `t3.large` (2 vCPU, 8 GB) |
 | OS | Ubuntu 26.04 LTS |
-| Disk | 32 GiB |
+| Disk | 30 GiB |
 | JDK | OpenJDK 17.0.21 |
 | Python | 3.12 |
 | Spark / Doris / DuckDB | 3.5.1 (`local[*]`, 16 shuffle partitions) / 4.1.3 (all-in-one) / 1.4.5 |

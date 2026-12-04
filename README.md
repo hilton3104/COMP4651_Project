@@ -109,10 +109,10 @@ Both parts were developed and measured on a single cloud instance:
 | Setting | Value |
 |---|---|
 | Instance | AWS EC2 `t3.large` (2 vCPU, 8 GB) — or any 2+ vCPU / 8 GB machine |
-| OS | Ubuntu 24.04 LTS or 26.04 LTS |
-| Disk | **32 GiB** or more (Docker images for Doris and Superset need ~10 GiB) |
+| OS | **Ubuntu 26.04 LTS** |
+| Disk | **30 GiB** or more (the two Docker images take about 6.5 GiB) |
 | JDK | OpenJDK 17 |
-| Python | 3.10–3.12 (Ubuntu 26.04 ships 3.14; create a 3.12 venv, see the runbook) |
+| Python | 3.12 venv (26.04 ships 3.14; the runbook creates the 3.12 venv with `uv`) |
 
 Everything - Spark, Doris and Superset - runs on the instance. Your laptop is only used to copy the
 project over and to open Superset in a browser (directly or through an SSH tunnel), so no local
